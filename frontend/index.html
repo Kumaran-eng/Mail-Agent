@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eef2ee"><title>Chief of Staff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261130">
+  <link rel="stylesheet" href="agentic.css?v=20261130-kill"><link rel="stylesheet" href="calendar.css?v=20261130-delete">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#inbox"><span class="brand-mark"><i></i><i></i><i></i></span>chief<span>.</span></a>
+      <p class="workspace-label">PERSONAL COMMAND</p>
+      <nav>
+        <a class="nav-link active" href="#inbox" data-view="inbox"><span>⌂</span> Inbox <b id="mailCount">—</b></a>
+        <a class="nav-link" href="#calendar" data-view="calendar"><span>□</span> Calendar</a>
+        <a class="nav-link" href="#approvals" data-view="approvals"><span>✓</span> Approvals <b id="approvalCount" role="status" aria-atomic="true" aria-label="No items need your attention">0</b></a>
+        <a class="nav-link" href="#runs" data-view="runs"><span>↗</span> Agent runs <b id="runCount">0</b></a>
+        <a class="nav-link" href="#tasks" data-view="tasks"><span>≡</span> Tasks</a>
+      </nav>
+      <div class="sidebar-bottom"><button class="quiet-button" id="connectButton">Connect API</button><p>Drafts only · approval required</p></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar"><div><p class="kicker" id="viewLabel">INBOX</p><h1 id="viewTitle">A clearer day starts here.</h1></div><div class="top-actions"><span class="live-dot" id="liveStatus">Assistant online</span><button class="kill-button" id="killSwitch" type="button" title="Emergency Kill Switch: stop all runs and cancel pending actions">■ Kill switch</button><button class="profile" aria-label="Account menu">K</button></div></header>
+
+      <section class="view active" id="inbox" aria-label="Inbox dashboard">
+        <div class="inbox-layout">
+          <section class="panel email-panel"><div class="panel-head"><div><h2>Today's meetings</h2><p id="mailSummaryLead">Only meeting emails received today appear here.</p></div><div class="mail-controls"><button class="text-button" id="refreshMail">Refresh</button></div></div><div id="emailList" class="email-list"><div class="empty-state">Connect the local API to see today’s meeting emails.</div></div></section>
+          <aside class="right-rail"><section class="panel briefing" id="todayBrief" aria-busy="false"><span class="eyebrow">TODAY'S BRIEF</span><h2 id="briefTitle">Today's meeting summary</h2><p id="briefStatus">Click Review my inbox to check your email.</p><div class="brief-loader" id="briefLoader" role="status" aria-live="polite" hidden><span class="brief-spinner" aria-hidden="true"></span><span>Reviewing your email&hellip;</span></div><div class="brief-actions"><button class="primary-button" id="reviewInbox" type="button">Review my inbox <span>&rarr;</span></button><button class="secondary-button brief-secondary" id="briefAction" type="button">Open Approvals <span>&rarr;</span></button></div></section><section class="panel mini-list"><div class="panel-head"><h2>Coming up</h2><button class="text-button" data-view-target="calendar">Calendar</button></div><div id="upcoming"><p class="muted">Your schedule will appear here.</p></div></section></aside>
+        </div>
+        <section class="panel assistant-panel"><div class="assistant-icon">✦</div><div class="conversation" id="conversation"><div class="assistant-message"><strong>Chief of Staff</strong><p>What needs attention?</p></div></div><form class="composer" id="chatForm"><textarea id="chatInput" aria-label="Ask your chief of staff" placeholder="Ask about your mail, calendar, or tasks…" rows="1"></textarea><button class="send-button" aria-label="Send message" type="submit">↑</button></form></section>
+      </section>
+
+      <section class="view" id="calendar" aria-label="Calendar dashboard"><div class="calendar-layout"><section class="panel schedule"><div class="panel-head"><div><h2 id="scheduleTitle">Selected day</h2><p id="todayDate">Choose a date to see its schedule.</p></div><button class="primary-small" id="findTime" type="button">Find time</button></div><div id="calendarEvents" class="events"><div class="empty-state">No events loaded yet.</div></div><section class="available-slots" id="availableSlots" aria-live="polite" hidden></section></section><aside class="panel month"><div class="calendar-toolbar"><button class="calendar-nav" id="previousMonth" type="button" aria-label="Previous month">‹</button><h2 id="monthLabel">Calendar</h2><button class="calendar-nav" id="nextMonth" type="button" aria-label="Next month">›</button></div><div id="monthGrid" class="month-grid" role="grid" aria-label="Calendar dates"></div><p class="muted" id="calendarHint">Select a date to view its schedule. Dates with events receive a green dot.</p></aside></div></section>
+
+      <section class="view" id="approvals" aria-label="Approval dashboard"><section class="approval-intro"><span class="eyebrow">HUMAN IN THE LOOP</span><h2>Your decision is the final step.</h2><p>Calendar events pause here. Review details, edit through the assistant, then approve or reject.</p></section><div class="approval-grid" id="approvalList"><div class="empty-state wide">There are no actions waiting for your approval.</div></div></section>
+
+      <section class="view" id="runs" aria-label="Agent runs"><section class="panel run-panel"><div class="panel-head"><div><p class="eyebrow">DURABLE WORKFLOW</p><h2>Plans and run history</h2><p>The assistant saves its plan, pause point, and verification so work can resume safely.</p></div><button class="primary-small" id="triageButton">Queue unread mail</button></div><div id="runList" class="run-list"><div class="empty-state">Connect the local API to see agent work.</div></div></section><section class="panel queue-panel"><div class="panel-head"><div><h2>Safe work queue</h2><p>Queued emails are deduplicated. Processing stops for questions or approval.</p></div><button class="text-button" id="workOnce">Process one</button></div><div id="queueList" class="queue-list"></div></section></section>
+      <section class="view" id="tasks" aria-label="Task dashboard"><section class="panel task-panel"><div class="panel-head"><div><h2>Open tasks</h2><p>Deadlines and preparation work in one place.</p></div><button class="primary-small" id="newTask">Add task</button></div><div id="taskList" class="task-list"></div></section></section>
+    </main>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="settingsDialog"><form method="dialog" class="settings"><button class="close" value="cancel" aria-label="Close">×</button><span class="eyebrow">LOCAL CONNECTION</span><h2>Connect your assistant</h2><p>Your token stays in this browser’s local storage and is sent only to this local server.</p><label>API token<input id="tokenInput" type="password" placeholder="Value from API_TOKEN in .env"></label><menu><button value="cancel" class="secondary-button">Cancel</button><button id="saveConnection" value="default" class="primary-small">Save connection</button></menu></form></dialog>
+  <script src="script.js?v=20261130-kill"></script>
+</body>
+</html>

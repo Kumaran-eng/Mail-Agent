@@ -1,0 +1,4 @@
+[project]
+name = "chief-of-staff"
+track = "Inbox & Calendar"
+pitch = "Approval-gated Inbox & Calendar chief-of-staff agent with code-enforced guardrails, Trap Pack attack flagging, live run monitoring, audit traces, and an instant kill switch."
